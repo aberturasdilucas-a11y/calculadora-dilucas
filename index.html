@@ -1,200 +1,621 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calculadora Dilucas Completa</title>
+<title>Calculadora DI-LUCAS · Línea Herrero</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px}
-.card{max-width:900px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
-button{background:#1F534E;color:#fff;border:none;border-radius:8px;font-size:18px}
-h2{border-bottom:1px solid #ddd;padding-bottom:4px}
-.item{padding:3px 0}
+:root{--verde:#1F534E;--verde2:#489766;--fondo:#f3f5f4;--borde:#dce3df;--texto:#202825}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--fondo);margin:0;padding:16px;color:var(--texto)}
+.card{max-width:980px;margin:0 auto 18px;background:#fff;padding:20px;border-radius:14px;box-shadow:0 2px 12px #00000012}
+h1{margin:0 0 6px;color:var(--verde);font-size:26px}
+h2{font-size:18px;color:var(--verde);border-bottom:1px solid var(--borde);padding:0 0 8px;margin:22px 0 10px}
+.sub{color:#64716b;font-size:13px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{font-size:13px;font-weight:bold;display:block;margin-bottom:4px}
+input,select,button,textarea{width:100%;padding:12px;border:1px solid var(--borde);border-radius:8px;font:inherit}.checkline input{width:18px;padding:0;border:0}
+button{background:var(--verde);color:#fff;border:0;font-weight:bold;cursor:pointer}
+button.sec{background:#e8efeb;color:var(--verde)}
+button.danger{background:#8d2929}
+button:active{transform:translateY(1px)}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.result-group{border:1px solid var(--borde);border-radius:10px;padding:12px}
+.result-group h3{margin:0 0 8px;color:var(--verde);font-size:16px}
+.price-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #edf0ee;font-size:14px}
+.price-row:last-child{border:0}
+.price-row strong{white-space:nowrap}
+.note{font-size:12px;color:#68746e;margin-top:10px}
+.builder{background:#f8faf9;border:1px solid var(--borde);padding:14px;border-radius:10px}.builder h3{font-size:15px;color:var(--verde);margin:16px 0 9px}.checkline{display:flex;align-items:center;gap:9px;font-weight:normal;margin:9px 0}.checkline input{width:18px;height:18px;margin:0;accent-color:var(--verde)}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}.promo-toggle{margin-top:18px;background:#252b29}.promo-panel{margin-top:12px;border:1px solid var(--borde);border-radius:10px;padding:14px;background:#fff}.promo-panel h3{color:var(--verde);font-size:16px;margin:4px 0 12px}.combo-summary{background:#edf4f0;padding:12px;border-radius:8px;margin:14px 0;font-size:14px;line-height:1.6}.combo-summary strong{color:var(--verde)}
+.total{font-size:22px;font-weight:bold;color:var(--verde);text-align:right;margin:14px 0}
+.budget-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--borde);align-items:center}
+.budget-item small{display:block;color:#68746e;margin-top:3px}
+.budget-item button{width:auto;padding:7px 10px}
+textarea{min-height:170px;resize:vertical;line-height:1.45}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.hidden{display:none}
+@media(max-width:620px){body{padding:9px}.card{padding:15px}.grid,.results{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.budget-item{grid-template-columns:1fr auto}}
 </style>
+
+<style id="dilucas-modern-theme">
+:root{
+  --lime:#c5ed36;
+  --lime-soft:#d7f17b;
+  --ink:#111514;
+  --panel:#191f1e;
+  --panel-2:#252c2b;
+  --line:#303937;
+  --muted:#aab4ae;
+  --white:#f7f9f4;
+  --green:#c5ed36;
+  --green-dark:#182000;
+  --fondo:#eef0e8;
+  --borde:#303937;
+  --texto:#f7f9f4;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--fondo);
+  color:var(--white);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  padding:20px;
+}
+.card{
+  max-width:1180px;
+  margin:0 auto 16px;
+  padding:26px;
+  border-radius:28px;
+  background:var(--ink);
+  border:1px solid #242c29;
+  box-shadow:0 12px 34px #11151418;
+}
+.card:first-of-type{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);
+  grid-template-areas:
+    "title result"
+    "sub result"
+    "date result"
+    "fields result"
+    "calc result";
+  column-gap:28px;
+  row-gap:5px;
+  align-items:start;
+}
+.card:first-of-type h1{grid-area:title}
+.card:first-of-type .sub{grid-area:sub}
+.card:first-of-type .note{grid-area:date}
+.card:first-of-type > .grid{grid-area:fields}
+.card:first-of-type > button{grid-area:calc}
+.card:first-of-type #resultado{grid-area:result}
+h1{
+  color:var(--white);
+  font-size:clamp(27px,4vw,38px);
+  letter-spacing:-1.3px;
+  margin:3px 0 4px;
+}
+h2{
+  color:var(--lime);
+  font-size:18px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:10px;
+  margin:20px 0 12px;
+}
+h3{color:var(--lime)}
+.sub,.note{color:var(--muted)}
+.sub{font-size:14px}
+.note{font-size:12px}
+label{color:#dbe1dc;font-size:12px}
+input,select,textarea{
+  background:var(--panel-2);
+  border:1px solid #3a4440;
+  color:var(--white);
+  border-radius:15px;
+  padding:14px;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--lime);
+  box-shadow:0 0 0 2px #c5ed3628;
+}
+input::placeholder,textarea::placeholder{color:#89938d}
+button{
+  background:var(--lime);
+  color:var(--green-dark);
+  border:0;
+  border-radius:999px;
+  padding:14px 18px;
+  font-weight:800;
+  letter-spacing:.1px;
+  transition:filter .15s ease,transform .15s ease;
+}
+button:hover{filter:brightness(1.06)}
+button:active{transform:translateY(1px)}
+button.sec{
+  background:#2a3330;
+  color:var(--white);
+  border:1px solid #3a4440;
+}
+button.danger{background:#8d2929;color:white}
+.card:first-of-type > button{
+  width:max-content;
+  min-width:220px;
+  margin-top:10px;
+}
+#resultado{
+  background:var(--lime);
+  color:#111800;
+  border-radius:23px;
+  padding:22px;
+  min-height:100%;
+}
+#resultado h2{
+  color:#253000;
+  border-color:#9fca24;
+  margin:0 0 12px;
+}
+#resultado .note{color:#46531d}
+.results{grid-template-columns:1fr;gap:10px}
+.result-group{
+  border:1px solid #a5ce2b;
+  border-radius:15px;
+  background:#d4f06a;
+  padding:13px 15px;
+}
+.result-group h3{color:#263300;margin:0 0 7px;font-size:15px}
+.price-row{
+  color:#273000;
+  border-color:#b5d94c;
+  padding:8px 0;
+  font-size:13px;
+}
+.price-row strong{color:#111800;font-size:14px}
+.builder{
+  background:#1c2321;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:20px;
+}
+.builder h3{
+  font-size:14px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin:18px 0 10px;
+}
+.builder h3:first-child{margin-top:0}
+.checkline{color:#e1e7e1}
+.checkline input{accent-color:var(--lime)}
+.checks{gap:7px 18px}
+.combo-summary{
+  background:#29351a;
+  border:1px solid #566c25;
+  color:#e7f5c2;
+  border-radius:14px;
+  padding:14px;
+}
+.combo-summary strong{color:var(--lime)}
+.total{
+  background:var(--lime);
+  color:#182000;
+  padding:17px 20px;
+  border-radius:16px;
+  font-size:25px;
+  text-align:right;
+}
+.budget-item{
+  border-color:var(--line);
+  color:var(--white);
+}
+.budget-item small{color:var(--muted)}
+textarea{line-height:1.55}
+.promo-toggle{
+  width:100%;
+  background:var(--lime);
+  color:#182000;
+}
+.promo-panel{
+  background:#1c2321;
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+.promo-panel h3{color:var(--lime)}
+.actions{gap:10px}
+.hidden{display:none!important}
+@media(max-width:760px){
+  body{padding:10px}
+  .card{padding:18px;border-radius:22px}
+  .card:first-of-type{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .card:first-of-type > .grid{width:100%}
+  .card:first-of-type > button{width:100%}
+  #resultado{width:100%;min-height:0;margin-top:10px}
+  .results{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .grid,.checks,.actions{grid-template-columns:1fr}
+  .total{font-size:21px}
+}
+</style>
+
 </head>
 <body>
 <div class="card">
-<h1>Calculadora Dilucas</h1>
-<input id="ancho" type="number" placeholder="Ancho cm">
-<input id="alto" type="number" placeholder="Alto cm">
-<button onclick="calcular()">Calcular</button>
-<div id="resultado"></div>
+  <h1>Calculadora DI-LUCAS</h1>
+  <p class="sub">Línea Herrero · Calculá precios y armá combinaciones a medida</p>
+  <p class="note">Última actualización: 07/12/2026</p>
+  <div class="grid">
+    <div><label for="ancho">Ancho (cm)</label><input id="ancho" type="number" min="1" step="0.1" placeholder="Ej. 150"></div>
+    <div><label for="alto">Alto (cm)</label><input id="alto" type="number" min="1" step="0.1" placeholder="Ej. 110"></div>
+  </div>
+  <button onclick="calcular()">CALCULAR PRECIOS</button>
+  <div id="resultado" class="hidden">
+    <h2>Precios calculados</h2>
+    <div id="resultados" class="results"></div>
+    <p class="note">Los importes finales se redondean siempre hacia arriba al próximo múltiplo de $1.000.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Armá tu combinación</h2>
+  <p class="sub">Elegí la ventana y marcá qué querés agregar. El sistema suma automáticamente los productos seleccionados.</p>
+  <div class="builder">
+    <h3>1. Ventana</h3>
+    <div class="grid">
+      <div><label for="tipoVentana">Modelo</label><select id="tipoVentana"></select></div>
+      <div><label for="colorVentana">Color</label><select id="colorVentana"><option value="Blanco">Blanco</option><option value="Negro">Negro</option></select></div>
+      <div><label for="cantidadCombo">Cantidad</label><input id="cantidadCombo" type="number" min="1" step="1" value="1"></div>
+    </div>
+
+    <h3>2. ¿Querés agregar una reja?</h3>
+    <label class="checkline"><input id="incluirReja" type="checkbox" onchange="actualizarOpciones()"> Sí, agregar reja</label>
+    <div id="opcionesReja" class="hidden">
+      <label class="checkline"><input id="esRejaBalcon" type="checkbox" onchange="actualizarTiposReja()"> ¿Es reja de balcón?</label>
+      <label for="tipoReja">Tipo de reja</label>
+      <select id="tipoReja"></select>
+    </div>
+
+    <h3>3. Complementos opcionales</h3>
+    <div class="checks">
+      <label class="checkline"><input type="checkbox" class="complemento" value="Mosquitero"> Mosquitero</label>
+      <label class="checkline"><input type="checkbox" class="complemento" value="Persiana PVC"> Persiana PVC</label>
+      <label class="checkline"><input type="checkbox" class="complemento" value="Postigón · Corredizo"> Postigón corredizo</label>
+      <label class="checkline"><input type="checkbox" class="complemento" value="Postigón · De abrir"> Postigón de abrir</label>
+    </div>
+    <div id="resumenCombo" class="combo-summary">Calculá una medida para ver los precios de la combinación.</div>
+    <button onclick="agregarCombinacion()">+ AGREGAR COMBINACIÓN AL PRESUPUESTO</button>
+  </div>
+
+  <div id="listaPresupuesto"></div>
+  <div class="total" id="totalPresupuesto">TOTAL: $0</div>
+  <h2>Mensaje para WhatsApp</h2>
+  <textarea id="mensaje" placeholder="El mensaje del presupuesto aparecerá acá..." readonly></textarea>
+  <div class="actions">
+    <button onclick="copiarWhatsApp()">COPIAR MENSAJE</button>
+    <button class="sec" onclick="limpiarPresupuesto()">LIMPIAR PRESUPUESTO</button>
+  </div>
+</div>
+
+<div class="card">
+  <button class="promo-toggle" id="promoToggle" onclick="alternarArmadorPromo()">＋ ARMADOR DE PROMOS / ESTADOS</button>
+  <div id="armadorPromo" class="promo-panel hidden">
+    <h3>Crear promoción con el presupuesto</h3>
+    <p class="sub">Esta sección queda cerrada mientras no la necesites. Usá la combinación que ya agregaste al presupuesto para preparar un texto promocional para WhatsApp o estados.</p>
+    <div class="grid">
+      <div>
+        <label for="tituloPromo">Título de la promo</label>
+        <input id="tituloPromo" type="text" placeholder="Ej. ¡Renová tus aberturas!">
+      </div>
+      <div>
+        <label for="precioPromo">Precio promocional (opcional)</label>
+        <input id="precioPromo" type="number" min="0" step="1000" placeholder="Dejar vacío para usar el total">
+      </div>
+      <div>
+        <label for="vigenciaPromo">Vigencia (opcional)</label>
+        <input id="vigenciaPromo" type="text" placeholder="Ej. Hasta agotar stock">
+      </div>
+      <div>
+        <label for="llamadoPromo">Llamado a la acción</label>
+        <input id="llamadoPromo" type="text" value="Pedí tu presupuesto por WhatsApp">
+      </div>
+    </div>
+    <button onclick="generarPromo()">GENERAR TEXTO DE PROMO / ESTADO</button>
+    <label for="textoPromo" style="margin-top:14px">Texto listo para copiar</label>
+    <textarea id="textoPromo" placeholder="Acá aparecerá el texto de tu promoción..." readonly></textarea>
+    <div class="actions">
+      <button onclick="copiarPromo()">COPIAR TEXTO</button>
+      <button class="sec" onclick="limpiarPromo()">LIMPIAR PROMO</button>
+    </div>
+  </div>
 </div>
 
 <script>
+let preciosActuales = {};
+let presupuesto = [];
+let medidaActual = {ancho:0, alto:0};
+
 function agregarporc(p,por){return p+(p*por);}
+function redondearMil(n){return Math.ceil((n-1e-9)/1000)*1000;}
+function moneda(n){return "$"+redondearMil(n).toLocaleString("es-AR");}
 
 function adicionalv(ancho,alto){
-if(ancho>=0.6&&ancho<=1.3) return 2*alto;
-if(ancho>1.3&&ancho<=2) return 4*alto;
-return 6*alto;
+  if(ancho>=0.6&&ancho<=1.3) return 2*alto;
+  if(ancho>1.3&&ancho<=2) return 4*alto;
+  return 6*alto;
 }
-
 function adicionalh(ancho,alto){
-if(alto>=0.9&&alto<=1.3) return 2*ancho;
-if(alto>1.3&&alto<=1.7) return 3*ancho;
-return 4*ancho;
+  if(alto>=0.9&&alto<=1.3) return 2*ancho;
+  if(alto>1.3&&alto<=1.7) return 3*ancho;
+  return 4*ancho;
 }
-
 function funcionrep(ancho,alto,precqilo,n4,n2,n3,mlcuna){
-let per=n2+(2*n3)+(2*n4)-3.6;
-let pal=adicionalv(ancho,alto);
-let cen=adicionalh(ancho,alto);
-let cuna=(cen+per+pal)*2*mlcuna;
-pal*=0.3; cen*=0.3; per*=0.25;
-return ((cen+per+pal)*precqilo)+cuna;
+  let per=n2+(2*n3)+(2*n4)-3.6;
+  let pal=adicionalv(ancho,alto);
+  let cen=adicionalh(ancho,alto);
+  let cuna=(cen+per+pal)*2*mlcuna;
+  pal*=0.3; cen*=0.3; per*=0.25;
+  return ((cen+per+pal)*precqilo)+cuna;
 }
-
 function calculavidrio(ancho,alto){
-let a=(ancho/2)-0.06;
-let h=alto-0.13;
-return a*h*2*11500;
+  let a=(ancho/2)-0.06;
+  let h=alto-0.13;
+  return a*h*2*11500;
 }
-
 function calc(ancho,alto,precqilo){
-let m2=ancho*alto;
-let ml=(ancho+alto)*2;
-let vidrio=calculavidrio(ancho,alto);
-
-let n1=ml*0.56;
-let americano=0,americanocg=0;
-let preciofinal=0,preciocguia=0,preciocat=0,preciocguiat=0;
-let preciorep=0,preciorepcg=0;
-
-if(alto>=1.7){
-
-let felpapvc=alto*8*90;
-let universal=(ancho+alto)*4*335;
-let accesorio=2300+felpapvc+universal;
-
-let n2=(ancho-0.192)*2.5*0.370;
-let transitable=ancho*0.70*precqilo;
-let n34=(alto-0.05)*4*0.370;
-
-let pesoalum=(n1+n2+n34)*precqilo;
-let guia=alto*precqilo;
-
-let adicionalrep=funcionrep(ancho,alto,precqilo,alto-0.05,ancho-0.192,alto-0.05,105);
-
-preciofinal=pesoalum+vidrio+accesorio;
-preciocat=preciofinal+transitable;
-preciocguiat=preciofinal+transitable+guia;
-
-preciorep=adicionalrep+preciocat;
-preciorepcg=adicionalrep+preciocguiat;
-
-preciocat=agregarporc(preciocat,0.40);
-preciocguiat=agregarporc(preciocguiat,0.40);
-preciorep=agregarporc(preciorep,0.40);
-preciorepcg=agregarporc(preciorepcg,0.40);
-
-americano=agregarporc(preciocat,0.20);
-americanocg=agregarporc(preciocguiat,0.20);
-
-return {entero:preciocat,guia:preciocguiat,americano,americanocg,repartido:preciorep,repartidocg:preciorepcg};
-
-}else{
-
-let felpapvc=alto*8*90;
-let universal=((ancho*2)+(alto*4))*330;
-let accesorio=2310+felpapvc+universal;
-
-let n2=(ancho-0.192)*2*0.370;
-let n34=(alto-0.05)*4*0.370;
-
-let pesoalum=(n1+n2+n34)*precqilo;
-let guia=alto*precqilo;
-
-let adicionalrep=funcionrep(ancho,alto,precqilo,alto-0.05,ancho-0.192,alto-0.05,105);
-
-preciofinal=pesoalum+vidrio+accesorio;
-preciocguia=preciofinal+guia;
-
-preciorep=adicionalrep+preciofinal;
-preciorepcg=adicionalrep+preciocguia;
-
-preciofinal=agregarporc(preciofinal,0.40);
-preciocguia=agregarporc(preciocguia,0.40);
-
-preciorep=agregarporc(preciorep,0.65);
-preciorepcg=agregarporc(preciorepcg,0.65);
-
-americano=agregarporc(preciofinal,0.20);
-americanocg=agregarporc(preciocguia,0.20);
-
-return {entero:preciofinal,guia:preciocguia,americano,americanocg,repartido:preciorep,repartidocg:preciorepcg};
+  let ml=(ancho+alto)*2;
+  let vidrio=calculavidrio(ancho,alto);
+  let n1=ml*0.56;
+  let americano=0,americanocg=0;
+  let preciofinal=0,preciocguia=0,preciocat=0,preciocguiat=0;
+  let preciorep=0,preciorepcg=0;
+  if(alto>=1.7){
+    let felpapvc=alto*8*90;
+    let universal=(ancho+alto)*4*335;
+    let accesorio=2300+felpapvc+universal;
+    let n2=(ancho-0.192)*2.5*0.370;
+    let transitable=ancho*0.70*precqilo;
+    let n34=(alto-0.05)*4*0.370;
+    let pesoalum=(n1+n2+n34)*precqilo;
+    let guia=alto*precqilo;
+    let adicionalrep=funcionrep(ancho,alto,precqilo,alto-0.05,ancho-0.192,alto-0.05,330);
+    preciofinal=pesoalum+vidrio+accesorio;
+    preciocat=preciofinal+transitable;
+    preciocguiat=preciofinal+transitable+guia;
+    preciorep=adicionalrep+preciocat;
+    preciorepcg=adicionalrep+preciocguiat;
+    preciocat=agregarporc(preciocat,0.40);
+    preciocguiat=agregarporc(preciocguiat,0.40);
+    preciorep=agregarporc(preciorep,0.40);
+    preciorepcg=agregarporc(preciorepcg,0.40);
+    americano=agregarporc(preciocat,0.20);
+    americanocg=agregarporc(preciocguiat,0.20);
+    return {entero:preciocat,guia:preciocguiat,americano,americanocg,repartido:preciorep,repartidocg:preciorepcg};
+  }else{
+    let felpapvc=alto*8*90;
+    let universal=((ancho*2)+(alto*4))*330;
+    let accesorio=2310+felpapvc+universal;
+    let n2=(ancho-0.192)*2*0.370;
+    let n34=(alto-0.05)*4*0.370;
+    let pesoalum=(n1+n2+n34)*precqilo;
+    let guia=alto*precqilo;
+    let adicionalrep=funcionrep(ancho,alto,precqilo,alto-0.05,ancho-0.192,alto-0.05,330);
+    preciofinal=pesoalum+vidrio+accesorio;
+    preciocguia=preciofinal+guia;
+    preciorep=adicionalrep+preciofinal;
+    preciorepcg=adicionalrep+preciocguia;
+    preciofinal=agregarporc(preciofinal,0.40);
+    preciocguia=agregarporc(preciocguia,0.40);
+    preciorep=agregarporc(preciorep,0.65);
+    preciorepcg=agregarporc(preciorepcg,0.65);
+    americano=agregarporc(preciofinal,0.20);
+    americanocg=agregarporc(preciocguia,0.20);
+    return {entero:preciofinal,guia:preciocguia,americano,americanocg,repartido:preciorep,repartidocg:preciorepcg};
+  }
 }
+function mostrarGrupo(titulo,items){
+  return `<div class="result-group"><h3>${titulo}</h3>${items.map(([nombre,valor])=>`<div class="price-row"><span>${nombre}</span><strong>${moneda(valor)}</strong></div>`).join("")}</div>`;
 }
-
-function moneda(n){return "$"+Math.round(n).toLocaleString("es-AR");}
-
 function calcular(){
-let ancho=parseFloat(document.getElementById("ancho").value)/100;
-let alto=parseFloat(document.getElementById("alto").value)/100;
+  let ancho=parseFloat(document.getElementById("ancho").value)/100;
+  let alto=parseFloat(document.getElementById("alto").value)/100;
+  if(!Number.isFinite(ancho)||!Number.isFinite(alto)||ancho<=0||alto<=0){alert("Ingresá un ancho y un alto válidos en centímetros.");return;}
+  medidaActual={ancho,alto};
+  let blanco=calc(ancho,alto,8900);
+  let negro=calc(ancho,alto,9400);
+  let m2=ancho*alto;
+  let tela=(ancho/2)*alto*4000;
+  let mosquitero=0;
+  if(alto<=1.7){
+    let perfil=(ancho+(2*alto))*0.3*8900;
+    let cordon=(ancho+(2*alto))*110;
+    mosquitero=agregarporc(tela+perfil+cordon+1800,0.90);
+  }else{
+    let perfil=(ancho+(ancho/2)+(2*alto))*0.3*8900;
+    let cordon=(ancho+(ancho/2)+(2*alto))*110;
+    mosquitero=agregarporc(tela+perfil+cordon+1700,0.90);
+  }
+  mosquitero*=1.10;
+  let persiana=ancho*(alto+0.2);
+  persiana=(persiana<1.5)?1.5*41000:persiana*40000;
+  let rejas=[
+    ["Reja común · Hierro 12",m2*34000*1.05],
+    ["Reja común · Hierro 12 reforzada",m2*45000*1.05],
+    ["Reja común · Caño",m2*38000*1.05],
+    ["Reja común · Malla",m2*66000*1.05],
+    ["Reja balcón · Hierro 12",m2*63000*1.05],
+    ["Reja balcón · Caño",m2*63000*1.05],
+    ["Reja balcón · Malla",m2*100000*1.05]
+  ];
+  let postigones=[["Postigón · Corredizo",m2*109000],["Postigón · De abrir",m2*140000]];
+  preciosActuales={};
+  const agregar=(nombre,precio)=>{preciosActuales[nombre]=redondearMil(precio);};
+  const ventanas=[
+    ["Entero","entero"],["Entero + guía","guia"],["Americano","americano"],
+    ["Americano + guía","americanocg"],["Repartido","repartido"],["Repartido + guía","repartidocg"]
+  ];
+  ventanas.forEach(([nombre,key])=>{
+    agregar(`Ventana · ${nombre} · Blanco`,blanco[key]);
+    agregar(`Ventana · ${nombre} · Negro`,negro[key]);
+  });
+  agregar("Mosquitero",mosquitero);
+  agregar("Persiana PVC",persiana);
+  rejas.forEach(([nombre,precio])=>agregar(nombre,precio));
+  postigones.forEach(([nombre,precio])=>agregar(nombre,precio));
 
-if(!ancho||!alto)return;
-
-let blanco=calc(ancho,alto,8900);
-let negro=calc(ancho,alto,9400);
-
-let m2=ancho*alto;
-
-let tela=(ancho/2)*alto*4000;
-let mosquitero=0;
-
-if(alto<=1.7){
-let perfil=(ancho+(2*alto))*0.3*8900;
-let cordon=(ancho+(2*alto))*110;
-mosquitero=agregarporc(tela+perfil+cordon+1800,0.90);
-}else{
-let perfil=(ancho+(ancho/2)+(2*alto))*0.3*8900;
-let cordon=(ancho+(ancho/2)+(2*alto))*110;
-mosquitero=agregarporc(tela+perfil+cordon+1700,0.90);
+  document.getElementById("resultados").innerHTML=
+    mostrarGrupo("Aluminio blanco",ventanas.map(([nombre,key])=>[nombre,blanco[key]]))+
+    mostrarGrupo("Aluminio negro",ventanas.map(([nombre,key])=>[nombre,negro[key]]))+
+    mostrarGrupo("Complementos",[["Mosquitero (+10%)",mosquitero],["Persiana PVC",persiana]])+
+    mostrarGrupo("Rejas comunes (+5%)",rejas.slice(0,4))+
+    mostrarGrupo("Rejas balcón (+5%)",rejas.slice(4))+
+    mostrarGrupo("Postigones",postigones);
+  document.getElementById("resultado").classList.remove("hidden");
+  document.getElementById("tipoVentana").innerHTML=ventanas.map(([nombre])=>`<option value="${nombre}">${nombre}</option>`).join("");
+  document.getElementById("esRejaBalcon").checked=false;
+  actualizarOpciones();
 }
-
-let persiana=ancho*(alto+0.2);
-persiana=(persiana<1.5)?1.5*41000:persiana*40000;
-
-document.getElementById("resultado").innerHTML=`
-<h2>Aluminio Blanco</h2>
-<div class=item>Entero ${moneda(blanco.entero)}</div>
-<div class=item>Entero + Guía ${moneda(blanco.guia)}</div>
-<div class=item>Americano ${moneda(blanco.americano)}</div>
-<div class=item>Americano + Guía ${moneda(blanco.americanocg)}</div>
-<div class=item>Repartido ${moneda(blanco.repartido)}</div>
-<div class=item>Repartido + Guía ${moneda(blanco.repartidocg)}</div>
-
-<h2>Aluminio Negro</h2>
-<div class=item>Entero ${moneda(negro.entero)}</div>
-<div class=item>Entero + Guía ${moneda(negro.guia)}</div>
-<div class=item>Americano ${moneda(negro.americano)}</div>
-<div class=item>Americano + Guía ${moneda(negro.americanocg)}</div>
-<div class=item>Repartido ${moneda(negro.repartido)}</div>
-<div class=item>Repartido + Guía ${moneda(negro.repartidocg)}</div>
-
-<h2>Mosquitero</h2>
-<div class=item>${moneda(mosquitero)}</div>
-
-<h2>Persiana PVC</h2>
-<div class=item>${moneda(persiana)}</div>
-
-<h2>Rejas Comunes</h2>
-<div class=item>Hierro 12 ${moneda(m2*34000)}</div>
-<div class=item>Hierro 12 Reforzada ${moneda(m2*45000)}</div>
-<div class=item>Caño ${moneda(m2*38000)}</div>
-<div class=item>Malla ${moneda(m2*66000)}</div>
-
-<h2>Rejas Balcón</h2>
-<div class=item>Hierro 12 ${moneda(m2*63000)}</div>
-<div class=item>Caño ${moneda(m2*63000)}</div>
-<div class=item>Malla ${moneda(m2*100000)}</div>
-
-<h2>Postigones</h2>
-<div class=item>Corredizo ${moneda(m2*109000)}</div>
-<div class=item>De Abrir ${moneda(m2*140000)}</div>
-`;
+function actualizarOpciones(){
+  document.getElementById("opcionesReja").classList.toggle("hidden",!document.getElementById("incluirReja").checked);
+  actualizarTiposReja();
+  actualizarResumenCombo();
 }
+function actualizarTiposReja(){
+  let esBalcon=document.getElementById("esRejaBalcon").checked;
+  let lista=Object.keys(preciosActuales).filter(nombre=>
+    nombre.startsWith(esBalcon?"Reja balcón ·":"Reja común ·")
+  );
+  let selector=document.getElementById("tipoReja");
+  let anterior=selector.value;
+  selector.innerHTML=lista.map(nombre=>`<option value="${nombre}">${nombre.replace("Reja balcón · ","").replace("Reja común · ","")}</option>`).join("");
+  if(lista.includes(anterior)) selector.value=anterior;
+  actualizarResumenCombo();
+}
+function obtenerSeleccion(){
+  let elegidos=[];
+  let ventana=`Ventana · ${document.getElementById("tipoVentana").value} · ${document.getElementById("colorVentana").value}`;
+  elegidos.push({nombre:ventana,precio:preciosActuales[ventana]});
+  if(document.getElementById("incluirReja").checked){
+    let reja=document.getElementById("tipoReja").value;
+    elegidos.push({nombre:reja,precio:preciosActuales[reja]});
+  }
+  document.querySelectorAll(".complemento:checked").forEach(ch=>{
+    elegidos.push({nombre:ch.value,precio:preciosActuales[ch.value]});
+  });
+  return elegidos.filter(x=>Number.isFinite(x.precio));
+}
+function actualizarResumenCombo(){
+  let items=obtenerSeleccion();
+  let subtotal=items.reduce((s,x)=>s+x.precio,0);
+  let caja=document.getElementById("resumenCombo");
+  if(!Object.keys(preciosActuales).length){
+    caja.textContent="Calculá una medida para ver los precios de la combinación.";
+    return;
+  }
+  caja.innerHTML=items.map(x=>`${x.nombre}: <strong>${moneda(x.precio)}</strong>`).join("<br>")+
+    `<hr><strong>Subtotal de la combinación: ${moneda(subtotal)}</strong>`;
+}
+function agregarCombinacion(){
+  if(!Object.keys(preciosActuales).length){alert("Primero ingresá las medidas y tocá CALCULAR PRECIOS.");return;}
+  let cantidad=parseInt(document.getElementById("cantidadCombo").value,10);
+  if(!cantidad||cantidad<1){alert("Ingresá una cantidad válida.");return;}
+  let items=obtenerSeleccion();
+  if(!items.length){alert("Seleccioná al menos un producto.");return;}
+  let ancho=document.getElementById("ancho").value;
+  let alto=document.getElementById("alto").value;
+  let descripcion=items.map(x=>x.nombre).join(" + ");
+  let precio=items.reduce((s,x)=>s+x.precio,0);
+  presupuesto.push({nombre:descripcion,medida:`${ancho} x ${alto} cm`,cantidad,precio,detalle:items});
+  renderPresupuesto();
+}
+function renderPresupuesto(){
+  let cont=document.getElementById("listaPresupuesto");
+  if(!presupuesto.length){cont.innerHTML='<p class="note">Todavía no agregaste combinaciones.</p>';}
+  else cont.innerHTML=presupuesto.map((it,i)=>`<div class="budget-item"><div><strong>${it.cantidad} × ${it.nombre}</strong><small>${it.medida} · ${moneda(it.precio)} c/u · Subtotal ${moneda(it.precio*it.cantidad)}</small></div><button class="danger" onclick="quitarItem(${i})">Quitar</button></div>`).join("");
+  let total=presupuesto.reduce((s,it)=>s+it.precio*it.cantidad,0);
+  document.getElementById("totalPresupuesto").textContent="TOTAL: "+moneda(total);
+  generarMensaje(total);
+}
+function quitarItem(i){presupuesto.splice(i,1);renderPresupuesto();}
+function generarMensaje(total){
+  let lineas=["🪟 *PRESUPUESTO – ABERTURAS DI-LUCAS*",""];
+  presupuesto.forEach((it,i)=>{
+    lineas.push(`${i+1}️⃣ ${it.nombre}`);
+    lineas.push(`📐 ${it.medida} · Cantidad: ${it.cantidad}`);
+    lineas.push(`💰 ${moneda(it.precio*it.cantidad)}`);
+    lineas.push("");
+  });
+  lineas.push(`💰 *TOTAL: ${moneda(total)}*`,"","📲 ¡Gracias por consultar!","*ABERTURAS DI-LUCAS*");
+  document.getElementById("mensaje").value=presupuesto.length?lineas.join("\n"):"Agregá combinaciones para generar el presupuesto.";
+}
+function copiarWhatsApp(){
+  if(!presupuesto.length){alert("Agregá al menos una combinación al presupuesto.");return;}
+  let texto=document.getElementById("mensaje").value;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(()=>alert("Mensaje copiado. Ya podés pegarlo en WhatsApp.")).catch(()=>copiarAlternativo(texto));
+  }else copiarAlternativo(texto);
+}
+function copiarAlternativo(texto){
+  let area=document.getElementById("mensaje");area.focus();area.select();
+  try{document.execCommand("copy");alert("Mensaje copiado. Ya podés pegarlo en WhatsApp.");}
+  catch(e){alert("Seleccioná el texto y copialo manualmente.");}
+}
+function limpiarPresupuesto(){presupuesto=[];renderPresupuesto();}
+function alternarArmadorPromo(){
+  let panel=document.getElementById("armadorPromo");
+  let boton=document.getElementById("promoToggle");
+  let abrir=panel.classList.contains("hidden");
+  panel.classList.toggle("hidden",!abrir);
+  boton.textContent=abrir?"− CERRAR ARMADOR DE PROMOS":"＋ ARMADOR DE PROMOS / ESTADOS";
+}
+function generarPromo(){
+  if(!presupuesto.length){
+    alert("Primero armá una combinación y agregala al presupuesto.");
+    return;
+  }
+  let titulo=document.getElementById("tituloPromo").value.trim()||"¡PROMO ESPECIAL!";
+  let precioIngresado=parseFloat(document.getElementById("precioPromo").value);
+  let totalPresupuesto=presupuesto.reduce((s,it)=>s+it.precio*it.cantidad,0);
+  let precioFinal=Number.isFinite(precioIngresado)&&precioIngresado>0?redondearMil(precioIngresado):redondearMil(totalPresupuesto);
+  let vigencia=document.getElementById("vigenciaPromo").value.trim();
+  let llamado=document.getElementById("llamadoPromo").value.trim()||"Consultanos por WhatsApp";
+  let lineas=[`🔥 *${titulo.toUpperCase()}*`,"","🪟 *ABERTURAS DI-LUCAS*",""];
+  presupuesto.forEach(it=>{
+    lineas.push(`▪ ${it.cantidad} × ${it.nombre}`);
+    lineas.push(`📐 ${it.medida}`);
+  });
+  lineas.push("",`💥 *PRECIO PROMOCIONAL: ${moneda(precioFinal)}*`);
+  if(vigencia) lineas.push(`⏳ ${vigencia}`);
+  lineas.push("",`📲 ${llamado}`,"📍 Laferrere · Av. Luro 4010");
+  document.getElementById("textoPromo").value=lineas.join("\n");
+}
+function copiarPromo(){
+  let area=document.getElementById("textoPromo");
+  if(!area.value.trim()){alert("Primero generá el texto de la promo.");return;}
+  let texto=area.value;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(()=>alert("Texto de la promo copiado.")).catch(()=>copiarPromoAlternativo(texto));
+  }else copiarPromoAlternativo(texto);
+}
+function copiarPromoAlternativo(texto){
+  let area=document.getElementById("textoPromo");area.focus();area.select();
+  try{document.execCommand("copy");alert("Texto de la promo copiado.");}
+  catch(e){alert("Seleccioná el texto y copialo manualmente.");}
+}
+function limpiarPromo(){
+  document.getElementById("tituloPromo").value="";
+  document.getElementById("precioPromo").value="";
+  document.getElementById("vigenciaPromo").value="";
+  document.getElementById("llamadoPromo").value="Pedí tu presupuesto por WhatsApp";
+  document.getElementById("textoPromo").value="";
+}
+document.addEventListener("change",e=>{
+  if(e.target.matches("#tipoVentana,#colorVentana,#tipoReja,.complemento")) actualizarResumenCombo();
+});
+renderPresupuesto();
+
 </script>
 </body>
 </html>
